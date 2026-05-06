@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK Bookkeeping Co. — Your Books. Your Peace of Mind.</title>
+  <style>
+    :root {
+      --mk-green:       #0D3528;
+      --mk-green-mid:   #174A38;
+      --mk-green-light: #1E5C45;
+      --mk-gold:        #C9A84C;
+      --mk-gold-light:  #E2C97E;
+      --mk-mint:        #4ECBA8;
+      --mk-cream:       #E8E0CC;
+      --mk-cream-light: #F5F0E8;
+      --mk-white:       #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--mk-cream-light);
+      color: var(--mk-green);
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--mk-cream-light);
+    }
+
+    .nav {
+      background: var(--mk-green);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--mk-gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo { color: var(--mk-gold); font-size: 20px; font-weight: bold; letter-spacing: 3px; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: var(--mk-cream); font-size: 12px; letter-spacing: 1.5px; text-decoration: none; font-family: Arial, sans-serif; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--mk-gold); }
+
+    .hero { background: var(--mk-green); padding: 70px 40px 60px; text-align: center; border-bottom: 3px solid var(--mk-gold); }
+    .hero h1 { color: var(--mk-gold); font-size: 52px; letter-spacing: 8px; margin-bottom: 10px; }
+    .hero h2 { color: var(--mk-cream); font-size: 15px; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 24px; font-family: Arial, sans-serif; font-weight: normal; }
+    .hero-divider { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 24px; }
+    .hero-divider-line { width: 90px; height: 1px; background: var(--mk-gold); opacity: 0.5; }
+    .hero-tagline { color: var(--mk-cream); font-style: italic; font-size: 20px; line-height: 1.6; margin-bottom: 36px; opacity: 0.9; }
+    .hero-btn { background: var(--mk-gold); color: var(--mk-green); padding: 14px 36px; font-size: 13px; letter-spacing: 2px; font-family: Arial, sans-serif; text-transform: uppercase; font-weight: bold; border: none; cursor: pointer; border-radius: 2px; transition: background 0.2s, transform 0.1s; }
+    .hero-btn:hover { background: var(--mk-gold-light); transform: translateY(-1px); }
+
+    .trust-bar { background: var(--mk-gold); padding: 18px 40px; display: flex; justify-content: space-around; align-items: center; }
+    .trust-item { text-align: center; }
+    .trust-item .num { color: var(--mk-green); font-size: 22px; font-weight: bold; }
+    .trust-item .label { color: var(--mk-green); font-size: 11px; font-family: Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
+
+    .section-header { text-align: center; margin-bottom: 40px; }
+    .section-header h3 { color: var(--mk-green); font-size: 28px; letter-spacing: 2px; margin-bottom: 12px; line-height: 1.4; }
+    .section-header .underline { width: 50px; height: 2px; background: var(--mk-gold); margin: 0 auto 14px; }
+    .section-header p { color: #5a5a4a; font-size: 16px; font-style: italic; }
+    .label-tag { display: inline-block; background: rgba(78,203,168,0.15); color: var(--mk-mint); font-size: 10px; font-family: Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; border: 1px solid rgba(78,203,168,0.3); }
+
+    .for-you { padding: 60px 40px; background: var(--mk-cream-light); }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: var(--mk-white); border: 1px solid #ddd6c4; border-top: 3px solid var(--mk-mint); border-radius: 4px; padding: 28px 22px; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(13,53,40,0.1); }
+    .card-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+    .card h4 { color: var(--mk-green); font-size: 13px; letter-spacing: 1.5px; margin-bottom: 12px; font-family: Arial, sans-serif; text-transform: uppercase; }
+    .card p { color: #6b6b5a; font-size: 14px; line-height: 1.7; font-family: Arial, sans-serif; }
+
+    .services { background: var(--mk-green); padding: 60px 40px; }
+    .services .section-header h3 { color: var(--mk-gold); }
+    .services .section-header p { color: var(--mk-cream); opacity: 0.8; }
+    .services .label-tag { background: rgba(78,203,168,0.15); color: var(--mk-mint); border-color: rgba(78,203,168,0.3); }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .svc { border: 1px solid rgba(201,168,76,0.3); border-radius: 4px; padding: 30px 26px; background: var(--mk-green-mid); transition: border-color 0.2s; }
+    .svc:hover { border-color: rgba(201,168,76,0.6); }
+    .svc-icon { font-size: 24px; margin-bottom: 14px; display: block; }
+    .svc-name { color: var(--mk-gold); font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; font-family: Arial, sans-serif; margin-bottom: 10px; }
+    .svc-desc { color: var(--mk-cream); font-size: 14px; font-family: Arial, sans-serif; line-height: 1.7; opacity: 0.85; }
+
+    .about { padding: 60px 40px; background: #f5f0e6; }
+    .about-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+    .about-photo { background: var(--mk-green); border-radius: 4px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px solid var(--mk-gold); overflow: hidden; }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .about-photo .initials { color: var(--mk-gold); font-size: 56px; font-weight: bold; letter-spacing: 5px; }
+    .about-photo .photo-label { color: var(--mk-cream); font-size: 11px; font-family: Arial, sans-serif; letter-spacing: 2px; margin-top: 10px; opacity: 0.6; text-transform: uppercase; }
+    .about-text h3 { color: var(--mk-green); font-size: 26px; margin-bottom: 6px; }
+    .about-text .subtitle { color: var(--mk-gold); font-size: 12px; letter-spacing: 1.5px; font-family: Arial, sans-serif; text-transform: uppercase; margin-bottom: 18px; display: block; }
+    .about-text p { color: #5a5a48; font-size: 15px; line-height: 1.8; font-family: Arial, sans-serif; margin-bottom: 14px; }
+    .about-values { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+    .value-tag { background: var(--mk-green); color: var(--mk-cream); font-size: 11px; padding: 6px 16px; border-radius: 20px; font-family: Arial, sans-serif; letter-spacing: 1px; }
+
+    .process { background: var(--mk-cream-light); padding: 60px 40px; }
+    .steps { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .step { text-align: center; flex: 1; }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--mk-green); color: var(--mk-gold); font-size: 18px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+    .step-connector { flex: 0 0 28px; height: 2px; background: var(--mk-gold); opacity: 0.3; margin-top: 22px; }
+    .step h5 { color: var(--mk-green); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; font-family: Arial, sans-serif; margin-bottom: 8px; }
+    .step p { color: #777; font-size: 12px; font-family: Arial, sans-serif; line-height: 1.6; }
+
+    .cta { background: var(--mk-gold); padding: 60px 40px; text-align: center; }
+    .cta h3 { color: var(--mk-green); font-size: 30px; margin-bottom: 12px; }
+    .cta p { color: var(--mk-green); font-size: 16px; font-family: Arial, sans-serif; margin-bottom: 32px; opacity: 0.85; }
+    .cta-btn { background: var(--mk-green); color: var(--mk-gold); padding: 15px 40px; font-size: 13px; letter-spacing: 2px; font-family: Arial, sans-serif; text-transform: uppercase; font-weight: bold; border: none; cursor: pointer; border-radius: 2px; transition: background 0.2s, transform 0.1s; }
+    .cta-btn:hover { background: var(--mk-green-light); transform: translateY(-1px); }
+
+    .footer { background: #081e14; padding: 32px 40px; text-align: center; border-top: 2px solid var(--mk-gold); }
+    .footer-logo { color: var(--mk-gold); font-size: 17px; letter-spacing: 4px; margin-bottom: 10px; }
+    .footer-tagline { color: var(--mk-cream); font-style: italic; font-size: 14px; opacity: 0.7; margin-bottom: 18px; }
+    .footer-links { display: flex; justify-content: center; gap: 28px; margin-bottom: 16px; }
+    .footer-links a { color: var(--mk-cream); font-size: 11px; font-family: Arial, sans-serif; letter-spacing: 1px; text-decoration: none; opacity: 0.6; transition: opacity 0.2s; }
+    .footer-links a:hover { opacity: 1; }
+    .footer-copy { color: var(--mk-cream); font-size: 10px; font-family: Arial, sans-serif; opacity: 0.4; }
+
+    @media (max-width: 600px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .steps { flex-wrap: wrap; justify-content: center; }
+      .step-connector { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="nav">
+    <div class="nav-logo">MK</div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div style="margin-bottom:16px;">
+      <svg width="64" height="68" viewBox="0 0 60 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 58 C30 58 6 42 6 24 C6 13 14 6 22 6 C26 6 29 8 30 10 C31 8 34 6 38 6 C46 6 54 13 54 24 C54 42 30 58 30 58Z" stroke="#4ECBA8" stroke-width="1.5" fill="none"/>
+        <path d="M30 10 C30 10 18 16 18 28 C18 38 30 52 30 52" stroke="#4ECBA8" stroke-width="1" fill="none" opacity="0.6"/>
+      </svg>
+    </div>
+    <h1>MK</h1>
+    <h2>Bookkeeping Co.</h2>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <span style="color:var(--mk-gold); font-size:10px;">◆</span>
+      <div class="hero-divider-line"></div>
+    </div>
+    <p class="hero-tagline">Your books. Your peace of mind.</p>
+    <button class="hero-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Consultation</button>
+  </section>
+
+  <div class="trust-bar">
+    <div class="trust-item"><div class="num">100%</div><div class="label">Remote Friendly</div></div>
+    <div class="trust-item"><div class="num">Small</div><div class="label">Business Focused</div></div>
+    <div class="trust-item"><div class="num">Local</div><div class="label">Community Roots</div></div>
+  </div>
+
+  <section class="for-you">
+    <div class="section-header">
+      <div class="label-tag">Built for you</div>
+      <h3>You focus on your business.<br>I'll handle the books.</h3>
+      <div class="underline"></div>
+      <p>Real support for real small business owners — no jargon, no judgment.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card"><span class="card-icon">📊</span><h4>Clear Financials</h4><p>Know exactly where your money is going every single month.</p></div>
+      <div class="card"><span class="card-icon">🤝</span><h4>Personal Touch</h4><p>You're not a ticket number. I learn your business and care about your goals.</p></div>
+      <div class="card"><span class="card-icon">🧘</span><h4>Peace of Mind</h4><p>Stop dreading tax season. Stay organized all year, stress-free.</p></div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="section-header">
+      <div class="label-tag">What I do</div>
+      <h3>Services Tailored to Your Business</h3>
+      <div class="underline" style="background:#4ECBA8;"></div>
+      <p>Every client is different. Let's talk and find what works for you.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc"><span class="svc-icon">📒</span><div class="svc-name">Monthly Bookkeeping</div><div class="svc-desc">Consistent, accurate records every month so you always know where you stand financially.</div></div>
+      <div class="svc"><span class="svc-icon">💳</span><div class="svc-name">Accounts Payable & Receivable</div><div class="svc-desc">Stay on top of what's coming in and going out — no more chasing invoices or missing bills.</div></div>
+      <div class="svc"><span class="svc-icon">📈</span><div class="svc-name">Financial Reporting</div><div class="svc-desc">Monthly profit & loss statements and cash flow reports in plain language you can actually use.</div></div>
+      <div class="svc"><span class="svc-icon">🗂️</span><div class="svc-name">Tax Season Prep</div><div class="svc-desc">Organized, clean books handed off to your tax preparer — no scrambling, no stress.</div></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="section-header">
+      <div class="label-tag">The person behind the books</div>
+      <h3>A Little About Me</h3>
+      <div class="underline"></div>
+    </div>
+    <div class="about-inner">
+      
+      <div class="about-text">
+        <h3>Hi, I'm Makayla.</h3>
+        <span class="subtitle">Founder, MK Bookkeeping Co.</span>
+        <p>I started MK Bookkeeping because I believe every small business owner deserves clean books and someone in their corner — not just at tax time, but all year long.</p>
+        <p>I'm rooted in this community, and I understand what it takes to run a business while juggling everything else life throws at you. My goal is simple: take the financial stress off your plate so you can focus on what you do best.</p>
+        <div class="about-values">
+          <span class="value-tag">Honest</span>
+          <span class="value-tag">Detail-oriented</span>
+          <span class="value-tag">Community first</span>
+          <span class="value-tag">QuickBooks certified</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="section-header">
+      <div class="label-tag">How it works</div>
+      <h3>Getting Started Is Easy</h3>
+      <div class="underline"></div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h5>Consultation</h5><p>We chat about your business and find the right fit.</p></div>
+      <div class="step-connector"></div>
+      <div class="step"><div class="step-num">2</div><h5>Onboarding</h5><p>I get your accounts set up cleanly and organized.</p></div>
+      <div class="step-connector"></div>
+      <div class="step"><div class="step-num">3</div><h5>Monthly Care</h5><p>Consistent, reliable bookkeeping every month.</p></div>
+      <div class="step-connector"></div>
+      <div class="step"><div class="step-num">4</div><h5>You Grow</h5><p>Clear numbers, confident decisions, less stress.</p></div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <h3>Ready to get your books in order?</h3>
+    <p>Let's start with a consultation and find the right fit for your business.</p>
+    <!-- Replace the email below with your real email or booking link -->
+    <button class="cta-btn" onclick="window.location.href='mailto:mkbooks@gmail.com'">Book a Consultation</button>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">MK BOOKKEEPING CO.</div>
+    <div class="footer-tagline">Your books. Your peace of mind.</div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 MK Bookkeeping Co. All rights reserved.</div>
+  </footer>
+
+</div>
+</body>
+</html>
