@@ -88,10 +88,6 @@
 
     .about { padding: 60px 40px; background: #f5f0e6; }
     .about-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
-    .about-photo { background: var(--mk-green); border-radius: 4px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px solid var(--mk-gold); overflow: hidden; }
-    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .about-photo .initials { color: var(--mk-gold); font-size: 56px; font-weight: bold; letter-spacing: 5px; }
-    .about-photo .photo-label { color: var(--mk-cream); font-size: 11px; font-family: Arial, sans-serif; letter-spacing: 2px; margin-top: 10px; opacity: 0.6; text-transform: uppercase; }
     .about-text h3 { color: var(--mk-green); font-size: 26px; margin-bottom: 6px; }
     .about-text .subtitle { color: var(--mk-gold); font-size: 12px; letter-spacing: 1.5px; font-family: Arial, sans-serif; text-transform: uppercase; margin-bottom: 18px; display: block; }
     .about-text p { color: #5a5a48; font-size: 15px; line-height: 1.8; font-family: Arial, sans-serif; margin-bottom: 14px; }
@@ -158,7 +154,7 @@
       <div class="hero-divider-line"></div>
     </div>
     <p class="hero-tagline">Your books. Your peace of mind.</p>
-    <button class="hero-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Consultation</button>
+    <button class="hero-btn" onclick="window.location.href='https://calendly.com/mkbooksco/30min'">Book a Consultation</button>
   </section>
 
   <div class="trust-bar">
@@ -203,7 +199,6 @@
       <div class="underline"></div>
     </div>
     <div class="about-inner">
-      
       <div class="about-text">
         <h3>Hi, I'm Makayla.</h3>
         <span class="subtitle">Founder, MK Bookkeeping Co.</span>
@@ -239,8 +234,7 @@
   <section class="cta" id="contact">
     <h3>Ready to get your books in order?</h3>
     <p>Let's start with a consultation and find the right fit for your business.</p>
-    <!-- Replace the email below with your real email or booking link -->
-    <button class="cta-btn" onclick="window.location.href='mailto:mkbooks@gmail.com'">Book a Consultation</button>
+    <button class="cta-btn" onclick="window.location.href='https://calendly.com/mkbooksco/30min'">Book a Consultation</button>
   </section>
 
   <footer class="footer">
